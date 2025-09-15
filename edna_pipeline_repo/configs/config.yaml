@@ -1,0 +1,50 @@
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  refs: data/references
+  reports: data/processed/reports
+
+sequencing:
+  marker: "18S"
+  read_length: 250
+  trim:
+    adapter_fwd: "^.{0,5}GTGART..."
+    adapter_rev: ""
+    min_len: 100
+    quality_cutoff: 20
+
+embedding:
+  k: 6
+  ae:
+    latent_dim: 64
+    hidden: [256, 128]
+    dropout: 0.1
+    epochs: 5
+    batch_size: 256
+    lr: 0.001
+
+clustering:
+  umap:
+    n_neighbors: 15
+    min_dist: 0.1
+  hdbscan:
+    min_cluster_size: 20
+    min_samples: 10
+
+annotation:
+  top_k: 5
+  min_identity: 0.90
+
+novelty:
+  recon_threshold: 0.15
+  dist_threshold: 2.5
+
+abundance:
+  normalization: "clr"
+
+ecology:
+  network_method: "sparcc"
+
+report:
+  min_cluster_size_table: 5
